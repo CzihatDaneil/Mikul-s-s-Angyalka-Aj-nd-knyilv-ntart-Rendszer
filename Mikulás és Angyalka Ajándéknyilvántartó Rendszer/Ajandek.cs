@@ -9,7 +9,7 @@ namespace Mikulás_és_Angyalka_Ajándéknyilvántartó_Rendszer
         public string Kod { get; set; }
         public string Megnevezes { get; set; }
         public string Kategoria { get; set; }
-        public int Egysegar { get; set; }
+        public int EgysegAr { get; set; }
         public int KeszletDb { get; set; }
 
         public Ajandek(string sor)
@@ -18,12 +18,12 @@ namespace Mikulás_és_Angyalka_Ajándéknyilvántartó_Rendszer
             Kod = adatok[0];
             Megnevezes = adatok[1];
             Kategoria = adatok[2];
-            Egysegar = int.Parse(adatok[3]);
+            EgysegAr = int.Parse(adatok[3]);
             KeszletDb = int.Parse(adatok[4]);
         }
         public int KeszletErtek()
         {
-            return Egysegar * KeszletDb;
+            return EgysegAr * KeszletDb;
         }
         public bool KategoriaEgyezik(string keresettKategoria)
         {
@@ -31,7 +31,7 @@ namespace Mikulás_és_Angyalka_Ajándéknyilvántartó_Rendszer
         }
         public override string ToString()
         {
-            return $"[{Kod}] {Megnevezes} ({Kategoria}) - Ár: {Egysegar} Ft | Készlet: {KeszletDb} db";
+            return $"[{Kod}] {Megnevezes} ({Kategoria}) - Ár: {EgysegAr} Ft | Készlet: {KeszletDb} db";
         }
     }
 }

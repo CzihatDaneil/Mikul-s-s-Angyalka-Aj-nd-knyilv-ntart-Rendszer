@@ -16,3 +16,10 @@ if (File.Exists("ajandekok.txt"))
 
 }
 else Console.WriteLine("A file nem létezik!");
+
+int osszDb = adatok.Sum(o => o.KeszletDb);
+double atlagAr = adatok.Average(a => a.EgysegAr);
+int legOl = adatok.Min(o => o.EgysegAr);
+int legNa = adatok.Max(n => n.KeszletDb);
+int jatek = adatok.Count(j => j.KategoriaEgyezik("játék"));
+bool felett = adatok.Any(f => f.EgysegAr > 20000);
